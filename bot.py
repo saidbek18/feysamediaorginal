@@ -4,6 +4,10 @@ import sqlite3
 import random
 import re
 import warnings
+from fastapi import FastAPI
+import uvicorn
+import threading
+import os
 warnings.filterwarnings("ignore")
 
 from telegram.ext import (
