@@ -22,7 +22,15 @@ from datetime import datetime
 from telegram import (
     Update, InlineKeyboardButton, InlineKeyboardMarkup
 )
+web_app = FastAPI()
 
+@web_app.get("/")
+def home():
+    return {"status": "bot ishlayapti"}
+    def run_web():
+    port = int(os.environ.get("PORT", 10000))
+    uvicorn.run(web_app, host="0.0.0.0", port=port)
+    
 logging.basicConfig(
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     level=logging.INFO
@@ -1314,6 +1322,9 @@ async def on_startup(app: Application):
 
 def main():
     init_db()
+
+    # 🔥 PORT OCHISH (MUHIM)
+    threading.Thread(target=run_web).start()
 
     app = Application.builder().token(BOT_TOKEN).post_init(on_startup).build()
 
